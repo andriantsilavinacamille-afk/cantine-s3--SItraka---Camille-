@@ -13,8 +13,8 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 |2026-12-18 |Chat | Comment vérifier le format et l'existence de deux dates en PHP avec DateTime ?| | | |
+| 2 |2026-12-18 |Chat | | | | |
 
 ## Bilan personnel
 

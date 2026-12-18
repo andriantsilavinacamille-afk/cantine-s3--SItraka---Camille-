@@ -14,14 +14,15 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
-| | | | | |
+|2026-12-18 | R2| | N1-10|B |
+|2026-12-18 | R3| | N1-16|B |
+|2026-12-18 | | | | |
 
 ## Difficultés rencontrées
 
-(Un problème, la cause trouvée, la solution.)
+J'ai rencontré une difficulté dans la validation des dates. PHP pouvait normaliser certaines dates incorrectes, comme le 30 février. J'ai utilisé une comparaison entre la date saisie et la date reformattée pour vérifier sa validité.
 
 ## Apprentissages
 
-(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+- La validation des données côté serveur.
+- La vérification du format et de l'existence des dates avec DateTime.
