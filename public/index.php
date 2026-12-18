@@ -22,6 +22,7 @@ Flight::route('GET /', function () {
     ]);
 });
 
+
 Flight::route('POST /reserver', function () {
     $donnees = Flight::request()->data->getData();   // tableau : nom du champ => valeur
     $client = $donnees['client'] ?? '';              // '' si le champ est absent
@@ -30,7 +31,7 @@ Flight::route('POST /reserver', function () {
     $date_debut = $donnees['date_debut'] ?? '';
     $date_fin = $donnees['date_fin'] ?? '';
     $date_jour = $donnees['date_jour'] ?? '';
-    
+
     // ... contrôles, enregistrement ...
 
     Flight::render('accueil', [
