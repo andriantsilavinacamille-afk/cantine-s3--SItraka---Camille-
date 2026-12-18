@@ -8,7 +8,7 @@ use DateTime;
 
 final class ControllerReservation
 {
-    function verifierDates(string $dateDebut, string $dateFin): bool{
+    public static function verifierDates(string $dateDebut, string $dateFin): bool{
 		// Vérifier que les dates existent vraiment
 		$debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
 		$fin = DateTime::createFromFormat('!Y-m-d', $dateFin);
@@ -32,6 +32,31 @@ final class ControllerReservation
 		$nombreJours = $ecart + 1;
 
 		if ($nombreJours > 5) {
+			return false;
+		}
+
+		return true;
+	}
+
+	public static function verifierDelaiPreparation($dateDebut, $dateJour){
+		// Vérifier le format et l'existence des dates
+		$debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
+		$jour = DateTime::createFromFormat('!Y-m-d', $dateJour);
+
+		if ($debut === false || $jour === false) {
+			return false;
+		}
+
+		if ($debut->format('Y-m-d') !== $dateDebut ||
+			$jour->format('Y-m-d') !== $dateJour) {
+			return false;
+		}
+
+		// Calculer l'écart en jours
+		$ecart = (int) $jour->diff($debut)->format('%r%a');
+
+		// Vérifier le délai minimum de 2 jours
+		if ($ecart < 2) {
 			return false;
 		}
 

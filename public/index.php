@@ -37,7 +37,7 @@ Flight::route('POST /reserver', function () {
     $dateFin = Flight::request()->data->date_fin;
 
     // Vérifier les dates
-    if (verifierDates($dateDebut, $dateFin) === false) {
+    if (ControllerReservation::verifierDates($dateDebut, $dateFin) === false) {
         echo "Dates invalides";
         return;
     }
