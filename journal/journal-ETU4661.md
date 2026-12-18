@@ -21,8 +21,11 @@ Une ligne par tâche (ou par correction importante).
 ## Difficultés rencontrées
 
 J'ai rencontré une difficulté dans la validation des dates. PHP pouvait normaliser certaines dates incorrectes, comme le 30 février. J'ai utilisé une comparaison entre la date saisie et la date reformattée pour vérifier sa validité.
+-J'ai rencontré une difficulté dans l'application de la remise de 10 %. Il fallait vérifier que le nombre total de repas était supérieur ou égal à 100, puis calculer la remise sur le montant obtenu après la majoration de R5.
 
 ## Apprentissages
 
 - La validation des données côté serveur.
 - La vérification du format et de l'existence des dates avec DateTime.
+- L'organisation du code PHP en classes et l'utilisation des méthodes statiques.
+- L'application successive de plusieurs règles de calcul en respectant un ordre précis.
