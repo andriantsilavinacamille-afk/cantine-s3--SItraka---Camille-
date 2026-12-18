@@ -1,0 +1,22 @@
+# Journal IA : ETU<5054>
+
+> Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU<5054>.md`.
+> L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
+> Aucun usage d'IA ? Écrivez « Aucun usage d'IA » dans la section ci-dessous et gardez le fichier.
+
+- **Nom et prénom** : MAMIHARILAZA Sitrakoniavo
+- **Numéro d'étudiant** : ETU5054
+
+## Usages de l'IA
+
+Une ligne par demande.
+
+| N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
+|---|---|---|---|---|---|---|
+| 1 |2026-12-18 15:46|Chatgpt|syntaxe et certain structure |modifie : ne correspond pas a ce qu'on a etudie|verifiee| |
+
+
+## Bilan personnel
+
+- Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu : je l'ai ai vu tres mal structure . syntaxe trop complexe incomprehensble pour moi
+- Une partie de mon code que je sais expliquer sans l'aide de l'IA : mes fonction checklegthnom , checkNbCouvert , 

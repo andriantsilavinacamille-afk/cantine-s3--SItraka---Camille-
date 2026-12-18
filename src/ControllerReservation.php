@@ -65,12 +65,9 @@ final class ControllerReservation
 	
 	public static function checkLengthName(string $name):bool
 	{
-		$name = trim($name," ");
+		$name = trim($name);
 		$nameLength = strlen($name);
-		if($nameLength > 40){
-			return true;
-		}
-		return false;
+		return $nameLength >= 1 && $nameLength <= 40;
 	}
 
 	public static function checkNbCouvert(string $nbCouvert): bool

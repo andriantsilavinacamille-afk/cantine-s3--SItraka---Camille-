@@ -5,9 +5,9 @@
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
 | Étudiant A |ANDRIANTSILAVINA Fanilosoa Camille | ETU | 4661|
-| Étudiant B | | ETU | |
+| Étudiant B |MAMIHARILAZA Sitrakiniavo| ETU | 5054|
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/andriantsilavinacamille-afk/cantine-s3--SItraka---Camille-.git
 
 ---
 
@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Parce les controle sur navigateur peuvent etre contournee
+2. `checkDisponibilite()` ignore les réservations annulees grâce au filtre `statut = 'confirmee'`. Sans ce filtre, des demandes pourraient être refusees.
+3. L’ordre fixe rend le message previsible : avec un nom vide (R1) et une date invalide (R2), R1 s’affiche car elle est verifiee en premier.
 
 ### Niveau 2
 
