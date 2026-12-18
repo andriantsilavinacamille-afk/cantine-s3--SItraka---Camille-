@@ -14,7 +14,7 @@
     "scripts": {
         "start": [
             "Composer\\Config::disableProcessTimeout",
-            "php -S localhost:8000 -t public"
+            "php -S localhost:8004 -t public"
         ],
         "db:init": "php bin/init-db.php"
     },
