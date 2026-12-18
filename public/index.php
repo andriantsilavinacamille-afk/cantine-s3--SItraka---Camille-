@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
+require_once '/../src/ControllerReservation.php';
 
 use App\Database;
 
@@ -33,6 +34,15 @@ Flight::route('POST /reserver', function () {
     $date_jour = $donnees['date_jour'] ?? '';
 
     // ... contrôles, enregistrement ...
+    $dateDebut = Flight::request()->data->date_debut;
+    $dateFin = Flight::request()->data->date_fin;
+
+    // Vérifier les dates
+    if (verifierDates($dateDebut, $dateFin) === false) {
+        echo "Dates invalides";
+        return;
+    }
+    echo "Dates valides";
 
     Flight::render('accueil', [
         // mêmes clés que dans la route GET / : reservations, menus, message, type, saisie, dateJour

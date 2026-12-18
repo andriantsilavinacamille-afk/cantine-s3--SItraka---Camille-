@@ -8,10 +8,10 @@ use DateTimeImmutable;
 
 final class ControllerReservation
 {
-	public static function dateFinApresDateDebut(string $dateDebut, string $dateFin): bool
-	{
-		$debut = DateTimeImmutable::createFromFormat('!Y-m-d', $dateDebut);
-		$fin = DateTimeImmutable::createFromFormat('!Y-m-d', $dateFin);
+	function verifierDates(string $dateDebut, string $dateFin): bool{
+		// Vérifier que les dates existent vraiment
+		$debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
+		$fin = DateTime::createFromFormat('!Y-m-d', $dateFin);
 
 		if (
 			$debut === false
@@ -22,6 +22,21 @@ final class ControllerReservation
 			return false;
 		}
 
-		return $fin > $debut;
+		// Calculer l'écart en jours
+		$ecart = (int) $debut->diff($fin)->format('%r%a');
+
+		// Vérifier l'ordre des dates
+		if ($ecart < 0) {
+			return false;
+		}
+
+		// Vérifier la durée maximale de 5 jours
+		$nombreJours = $ecart + 1;
+
+		if ($nombreJours > 5) {
+			return false;
+		}
+
+		return true;
 	}
 }
