@@ -94,6 +94,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Les nombres à virgule ne sont pas toujours représentés exactement en binaire : en PHP, `0.1 + 0.2 == 0.3` renvoie `false`. Les entiers évitent ces erreurs pour les montants en Ariary.
+2. Garder la ligne conserve l’historique : le montant initial et la date d’annulation, par exemple. Le statut permet aussi de ne plus compter la réservation dans les disponibilités.
+3. Passer la date en paramètre rend les tests reproductibles et permet de tester facilement différentes dates, sans dépendre de l’horloge du serveur.

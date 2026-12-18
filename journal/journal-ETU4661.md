@@ -5,8 +5,8 @@
 - **Nom et prénom** : ANDRIANTSILAVINA Fanilosoa Camille
 - **Numéro d'étudiant** : ETU4661 
 - **Rôle dans le binôme** : A 
-- **Dépôt** : 
-- **Binôme** : 
+- **Dépôt** :  https://github.com/andriantsilavinacamille-afk/cantine-s3--SItraka---Camille-.git
+- **Binôme** : ETU4661
 
 ## Journal des tâches
 

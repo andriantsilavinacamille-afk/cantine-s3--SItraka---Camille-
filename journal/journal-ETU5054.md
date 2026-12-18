@@ -5,7 +5,7 @@
 - **Nom et prénom** : MAMIHARILAZA Sitrakiniavo
 - **Numéro d'étudiant** : ETU5054
 - **Rôle dans le binôme** : B
-- **Dépôt** : 
+- **Dépôt** :  https://github.com/andriantsilavinacamille-afk/cantine-s3--SItraka---Camille-.git
 - **Binôme** : ETU4661
 
 ## Journal des tâches
