@@ -1,11 +1,11 @@
 # Journal IA : ETU<4661>
 
-> Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU<4661>.md`.
+> Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU<5054>.md`.
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
 > Aucun usage d'IA ? Écrivez « Aucun usage d'IA » dans la section ci-dessous et gardez le fichier.
 
-- **Nom et prénom** : ANDRIANTSILAVINA Fanilosoa Camille
-- **Numéro d'étudiant** : ETU4661
+- **Nom et prénom** : MAMIHARILAZA Sitrakoniavo
+- **Numéro d'étudiant** : ETU5054
 
 ## Usages de l'IA
 
