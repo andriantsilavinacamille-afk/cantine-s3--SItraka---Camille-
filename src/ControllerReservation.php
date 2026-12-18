@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
-use DateTimeImmutable;
+use DateTime;
 
 final class ControllerReservation
 {
@@ -91,4 +91,42 @@ final class ControllerReservation
 		return $requete->fetchColumn() !== false;
 	}
 	
+
+    public static function checkDisponibilite(string $dateDebut, string $dateFin, int $couverts): bool
+    {
+        $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
+        $fin = DateTime::createFromFormat('!Y-m-d', $dateFin);
+
+        if (
+            $debut === false
+            || $fin === false
+            || $debut->format('Y-m-d') !== $dateDebut
+            || $fin->format('Y-m-d') !== $dateFin
+            || $debut > $fin
+            || $couverts < 1
+        ) {
+            return false;
+        }
+
+        $pdo = Database::connexion();
+        $requete = $pdo->prepare(
+            "SELECT COALESCE(SUM(couverts), 0)
+            FROM reservations
+            WHERE statut = 'confirmee'
+                AND date_debut <= :jour
+                AND date_fin >= :jour"
+        );
+
+        for ($jour = $debut; $jour <= $fin; $jour = $jour->modify('+1 day')) {
+            $requete->execute(['jour' => $jour->format('Y-m-d')]);
+            $couvertsDejaReserves = (int) $requete->fetchColumn();
+
+            if ($couvertsDejaReserves + $couverts > 120) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
 }
