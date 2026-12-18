@@ -4,7 +4,7 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
+| Étudiant A |ANDRIANTSILAVINA Fanilosoa Camille | ETU | 4661|
 | Étudiant B | | ETU | |
 
 Adresse du dépôt public : 
