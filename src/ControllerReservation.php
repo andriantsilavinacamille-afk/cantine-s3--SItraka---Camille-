@@ -38,7 +38,7 @@ final class ControllerReservation
 		return true;
 	}
 
-	public static function verifierDelaiPreparation($dateDebut, $dateJour){
+	public static function verifierDelaiPreparation(string $dateDebut, string $dateJour): bool{
 		// Vérifier le format et l'existence des dates
 		$debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
 		$jour = DateTime::createFromFormat('!Y-m-d', $dateJour);
@@ -62,33 +62,33 @@ final class ControllerReservation
 
 		return true;
 	}
-    
-    public static function checkLengthName(string $name):bool
-    {
-        $name = trim($name," ");
-        $nameLength = strlen($name);
-        if($nameLength > 40){
-            return true;
-        }
-        return false;
-    }
+	
+	public static function checkLengthName(string $name):bool
+	{
+		$name = trim($name," ");
+		$nameLength = strlen($name);
+		if($nameLength > 40){
+			return true;
+		}
+		return false;
+	}
 
-    public static function checkNbCouvert(string $nbCouvert): bool
-    {
-        $nbCouvert = trim($nbCouvert);
-        if($nbCouvert === '' || !ctype_digit($nbCouvert) || str_contains($nbCouvert,",")){
-            return false;
-        }
-        $nbCouvertInt = (int)$nbCouvert;
-        return $nbCouvertInt > 0 && $nbCouvertInt <=50;
-    }
+	public static function checkNbCouvert(string $nbCouvert): bool
+	{
+		$nbCouvert = trim($nbCouvert);
+		if($nbCouvert === '' || !ctype_digit($nbCouvert) || str_contains($nbCouvert,",")){
+			return false;
+		}
+		$nbCouvertInt = (int)$nbCouvert;
+		return $nbCouvertInt > 0 && $nbCouvertInt <=50;
+	}
 
-    public static function checkMenuExists(string $codeMenu): bool
-    {
-        $pdo = Database::connexion();
-        $requete = $pdo->prepare('SELECT 1 FROM menus WHERE code = :code LIMIT 1');
-        $requete->execute(['code' => $codeMenu]);
-        return $requete->fetchColumn() !== false;
-    }
-
+	public static function checkMenuExists(string $codeMenu): bool
+	{
+		$pdo = Database::connexion();
+		$requete = $pdo->prepare('SELECT 1 FROM menus WHERE code = :code LIMIT 1');
+		$requete->execute(['code' => $codeMenu]);
+		return $requete->fetchColumn() !== false;
+	}
+	
 }
