@@ -8,7 +8,7 @@ use DateTimeImmutable;
 
 final class ControllerReservation
 {
-	function verifierDates(string $dateDebut, string $dateFin): bool{
+    function verifierDates(string $dateDebut, string $dateFin): bool{
 		// Vérifier que les dates existent vraiment
 		$debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
 		$fin = DateTime::createFromFormat('!Y-m-d', $dateFin);
@@ -39,4 +39,37 @@ final class ControllerReservation
 
 		return true;
 	}
+    
+    public static function checkLengthName(string $name):bool
+    {
+        $name = trim($name," ");
+        $nameLength = strlen($name);
+        if($nameLength > 40){
+            return true;
+        }
+        return false;
+    }
+
+    public static function checkNbCouvert(string $nbCouvert): bool
+    {
+        $nbCouvert = trim($nbCouvert);
+        if($nbCouvert === '' || !ctype_digit($nbCouvert) || str_contains($nbCouvert,",")){
+            return false;
+        }
+        $nbCouvertInt = (int)$nbCouvert;
+        return $nbCouvertInt > 0 && $nbCouvertInt <=50;
+    }
+
+    public static function checkMenuExists(string $codeMenu): bool
+    {
+        $pdo = Database::connexion();
+        $requete = $pdo->prepare('SELECT 1 FROM menus WHERE code = :code LIMIT 1');
+        $requete->execute(['code' => $codeMenu]);
+        return $requete->fetchColumn() !== false;
+    }
+
+    public static function checkDatePreparation($dateJour,$date):bool
+    {
+        
+    }
 }
