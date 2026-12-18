@@ -13,9 +13,7 @@ final class ControllerReservation
 		$debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
 		$fin = DateTime::createFromFormat('!Y-m-d', $dateFin);
 
-		if (
-			$debut === false
-			|| $fin === false
+		if ($debut === false || $fin === false
 			|| $debut->format('Y-m-d') !== $dateDebut
 			|| $fin->format('Y-m-d') !== $dateFin
 		) {
