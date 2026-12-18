@@ -9,5 +9,4 @@ use DateTime;
 final class ControllerPrix
 {
     
-
 }
